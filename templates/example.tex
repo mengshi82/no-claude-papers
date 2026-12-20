@@ -1,0 +1,44 @@
+% Run xelatex example.tex from the templates folder.
+% For an English paper, copy en/notice.tex next to your main .tex file and
+% use \input{notice.tex} where your publisher allows a rights statement.
+\documentclass[UTF8,fontset=none,11pt]{ctexart}
+\usepackage[a4paper,left=26mm,right=26mm,top=22mm,bottom=21mm]{geometry}
+\usepackage{fontspec,xcolor}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,Ligatures=NoCommon]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+% Arphic TrueType provides Unicode mappings even in lightweight PDF extractors.
+\setCJKmainfont{gbsn00lp.ttf}[AutoFakeBold=1.8]
+\setCJKsansfont{gbsn00lp.ttf}[AutoFakeBold=1.8]
+\usepackage[unicode,hidelinks,pdftitle={Publication rights notices for academic papers},
+ pdfauthor={NoClaude Papers}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{pine}{HTML}{154D44}
+\definecolor{ink}{HTML}{182725}
+\definecolor{sub}{HTML}{495956}
+\definecolor{clay}{HTML}{AB4024}
+\newcommand{\parttitle}[2]{\par\vspace{6mm}{\sffamily\bfseries\color{pine}\fontsize{14}{19}\selectfont #1\quad{\small #2}\par}\vspace{1.8mm}}
+\newcommand{\cnnotice}[1]{\par\vspace{2.4mm}{\fontsize{10.5}{17}\selectfont \input{#1}\par}}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\color{clay}\fontsize{9}{12}\selectfont NOCLAUDE PAPERS\hfill AUTHOR TEMPLATES\quad / \quad 0.1\par}
+\vspace{7mm}
+{\bfseries\fontsize{24}{30}\selectfont Publication rights notices\par}
+\vspace{1.5mm}
+{\sffamily\fontsize{14}{20}\selectfont 学术论文与补充材料的权利声明\par}
+\vspace{3mm}
+{\color{sub}\fontsize{10.5}{16}\selectfont Choose one version in the language of your manuscript. Confirm the publication terms and your authority over all covered materials before use.\par}
+\parttitle{Full notice}{完整版}
+{\fontsize{11}{16.2}\selectfont\raggedright\input{en/notice.tex}}
+\cnnotice{zh-CN/notice.tex}
+\parttitle{Short notice}{简短版}
+{\fontsize{11}{16.2}\selectfont\raggedright\input{en/short.txt}\par}
+\cnnotice{zh-CN/short.txt}
+\vfill
+{\color{pine}\sffamily\bfseries\fontsize{11}{16}\selectfont Placement\quad 放置建议\par}
+\vspace{1.6mm}
+{\color{sub}\fontsize{10.2}{15}\selectfont Place the notice in the publisher-approved rights section or a permitted footnote. Include it with separately distributed supplements where appropriate. A notice alone cannot block downloads.\par
+\vspace{1mm}
+请按期刊规定，将所选声明放入版权说明或允许使用的脚注。补充材料单独发布时，可在其说明文件中一并附上。实际限制下载还需托管平台配合。\par}
+\end{document}
