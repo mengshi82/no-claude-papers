@@ -1,0 +1,23 @@
+User-agent: ClaudeBot
+Disallow: /papers/
+Disallow: /papers$
+Disallow: /papers?
+Disallow: /supplements/
+Disallow: /supplements$
+Disallow: /supplements?
+
+User-agent: Claude-SearchBot
+Disallow: /papers/
+Disallow: /papers$
+Disallow: /papers?
+Disallow: /supplements/
+Disallow: /supplements$
+Disallow: /supplements?
+
+User-agent: Claude-User
+Disallow: /papers/
+Disallow: /papers$
+Disallow: /papers?
+Disallow: /supplements/
+Disallow: /supplements$
+Disallow: /supplements?
