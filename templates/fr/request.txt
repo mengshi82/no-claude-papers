@@ -1,0 +1,18 @@
+Demande de limitation de l’accès automatisé par Anthropic à « [Titre de l’article] »
+
+Madame, Monsieur,
+
+Je vous contacte au sujet de la publication suivante hébergée sur votre plateforme.
+[Titre de l’article]
+[DOI ou URL du texte intégral]
+
+Pourriez-vous vérifier les droits que je conserve au titre du contrat de publication et me dire si vous pouvez insérer la mention suivante sur la page de l’article et dans les fichiers concernés ?
+
+Les titulaires des droits d’auteur refusent expressément à Anthropic, PBC, à ses filiales, aux sociétés affiliées qu’elle contrôle et à toute personne agissant pour le compte de l’une de ces entités l’autorisation de parcourir par robot, de collecter, de reproduire, d’extraire ou de traiter de toute autre manière cette publication ou ses compléments. Cette réserve couvre la fouille de textes et de données, l’entraînement de systèmes d’IA et l’évaluation de modèles. Elle porte uniquement sur les droits dont les titulaires disposent et ne limite aucun usage autorisé par la loi, une licence applicable ou une autorisation distincte.
+
+Dans la mesure permise par vos règles et les licences en vigueur, merci de limiter l’accès de ClaudeBot, Claude-SearchBot et Claude-User au texte intégral, aux téléchargements et aux compléments, y compris les copies sur d’autres serveurs. Pourriez-vous également envisager de limiter les navigateurs hébergés identifiés par Claude-Agent ? Merci de préserver l’accès habituel du lectorat.
+
+Pourriez-vous confirmer les URL couvertes, les exceptions et la date de prise d’effet ? Je peux fournir un justificatif de mes droits si nécessaire.
+
+Je vous remercie par avance.
+[Nom et qualité]
