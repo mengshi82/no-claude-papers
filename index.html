@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>NoClaude Papers · 论文抓取声明</title>
+<style>
+:root{--ink:#162e2c;--pine:#145349;--rust:#af4025;--sub:#505e58;--rule:#c9cec4;--tint:#e1ede5;--paper:#fffefa;--bg:#f5f4ee;--serif:Georgia,"Times New Roman","Songti SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1144px,90%);margin:auto}
+header,.brand,.actions,.toolbar,.sheethead,.segments,footer,.nav{display:flex;align-items:center;gap:12px}
+header,footer,.toolbar,.sheethead{justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--ink)}
+.brand{gap:10px;font:bold 24px/1 var(--serif);letter-spacing:-.9px}
+.brand svg{width:35px;height:38px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:transparent;padding:0;transition:background .15s,color .15s}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c67148;outline-offset:3px}
+.language{display:flex;align-items:center;gap:3px;color:var(--pine)}
+#language{width:auto;background:transparent;border:0;font:600 14px/1.5 system-ui;padding:6px 0;max-width:154px}
+.brand{white-space:nowrap}
+#noticeOptions .segments button{min-width:0;overflow-wrap:anywhere}
+#translation{margin:8px 0 16px;color:var(--rust)}
+#expand{color:var(--pine);text-decoration:underline;text-underline-offset:3px;font-size:13px;margin:14px 0 0}
+#preview.expanded{max-height:none}
+#preview.code{scrollbar-width:thin}
+.language select option{font-size:15px}
+.sheethead{flex-wrap:wrap}
+#tag{overflow-wrap:anywhere}
+.toolbar,.actions{flex-wrap:wrap}
+.btn{line-height:1.4}
+#title{overflow-wrap:anywhere}
+.nav button{line-height:1.15}
+#locale{font-weight:500}
+#language:hover,a:hover{color:var(--rust)}
+svg{flex-shrink:0}
+.nav{gap:30px;align-self:stretch}
+.nav button{position:relative;font-weight:600;color:var(--sub);font-size:15px;white-space:nowrap}
+.nav button[aria-pressed=true],.nav button:hover{color:var(--pine)}
+.nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--pine)}
+.nav button{height:100%}
+h1{margin:0 0 9px;font:700 clamp(34px,4vw,52px)/1.2 var(--serif);letter-spacing:-1.6px}
+:lang(zh-CN) h1{letter-spacing:1px}
+.intro{margin:43px 0 30px}
+.intro p{font-size:16px;color:var(--sub);margin:0;max-width:68ch}
+.workspace{display:grid;grid-template-columns:minmax(275px,32%) minmax(0,1fr);gap:clamp(32px,5vw,78px);align-items:start}
+.controls{padding-top:5px;min-width:0}
+fieldset{border:0;padding:0;min-width:0}
+fieldset,.field{margin:0 0 22px;display:block}
+legend,.label{padding:0;margin:0 0 8px;font-size:14px;font-weight:650;display:block}
+.segments{gap:0}
+.segments button{flex:1 1 auto;line-height:1.3;padding:11px 8px;font-size:14px;border:1px solid #b6bfb5;background:#fdfcf7;min-height:44px}
+.segments button:first-child{border-radius:6px 0 0 6px}
+.segments button:last-child{border-radius:0 6px 6px 0}
+.segments button+button{margin-left:-1px}
+.segments button:hover{background:#eaf1ea}
+.segments button[aria-pressed=true]{position:relative;color:var(--pine);background:var(--tint);border-color:var(--pine);font-weight:700;z-index:1;box-shadow:0 0 0 .45px var(--pine) inset}
+input,textarea,select{width:100%;border:1px solid #abb6ac;border-radius:5px;padding:10px 12px;background:var(--paper);font-size:15px}
+textarea{font:14px/1.6 Consolas,monospace;resize:vertical;display:block}
+.hint,.error{margin:8px 0 0;display:block;font-size:13px;line-height:1.65;color:var(--sub)}
+.note{display:flex;gap:10px;border-top:1px solid var(--rule);padding:16px 0 0;color:var(--sub);font-size:14px;margin:6px 0 0}
+.note svg{margin-top:4px;color:var(--pine)}
+.output{min-width:0}
+.sheet{background:var(--paper);border:1px solid #d2d3c9;box-shadow:1px 4px 10px #39301f0b,0 1px 2px #39301f0b;padding:29px clamp(24px,3vw,50px) 30px;position:relative}
+.sheet:before{content:"";position:absolute;top:-1px;left:-1px;width:66px;border-top:3px solid var(--rust)}
+.sheethead{padding-bottom:16px;border-bottom:1px solid #dfdfd6;color:var(--rust);font:600 12px/1.4 system-ui;letter-spacing:1.6px;text-transform:uppercase}
+.sheethead span:last-child{font:12px/1.5 Consolas,monospace;color:var(--sub);text-transform:none;letter-spacing:.3px}
+#preview{font:20px/1.65 var(--serif);margin:19px 0 0;min-height:232px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:3;color:#212421}
+#preview[lang="zh-CN"]{font-size:19px;line-height:1.95}
+#preview.code{font:14px/1.72 Consolas,monospace;max-height:565px;overflow:auto}
+#preview.mail{font-size:16px;line-height:1.75;font-family:inherit;max-height:395px;overflow:auto;padding-right:7px}
+#preview.bad,.error{color:var(--rust);font:15px/1.8 system-ui}
+.toolbar{padding-top:20px}
+.actions{gap:10px;margin-left:auto}
+.btn{padding:11px 18px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--pine);border-radius:6px;font-weight:600;font-size:14px;min-height:44px;color:var(--pine)}
+.btn:hover{background:var(--tint)}
+.primary{background:var(--pine);color:white}
+.primary:hover{background:#0d3d37}
+.btn:disabled{cursor:default;opacity:.46}
+#status{font-size:13px;font-weight:550;color:var(--pine)}
+details{margin:36px 0 0;border-top:1px solid var(--rule);padding:20px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--pine);font-size:23px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{max-width:82ch;color:var(--sub);margin:12px 0}
+a{color:var(--pine);text-underline-offset:3px}
+footer{padding:20px 0 26px;border-top:1px solid var(--rule);font-size:13px;color:var(--sub);flex-wrap:wrap}
+footer>span:first-child{display:flex;align-items:center;gap:7px}
+footer svg{color:var(--pine)}
+[hidden]{display:none!important}
+@media(max-width:870px){.workspace{gap:25px;grid-template-columns:290px minmax(0,1fr)}.nav{gap:18px}.nav button{font-size:14px}.brand{font-size:21px}#preview{font-size:18px}.toolbar{flex-wrap:wrap}.sheet{padding:24px}}
+@media(max-width:740px){header{height:auto;flex-wrap:wrap;gap:8px;padding:19px 0 0}.nav{order:3;width:100%;justify-content:space-between;height:52px;gap:6px}.nav button{flex-grow:1;font-size:14px}h1{font-size:34px}.intro{margin:27px 0 22px}.intro p{font-size:15px}.workspace{display:block}.controls{padding:0}.note{font-size:13px;border:0;padding:0;margin:0 0 20px}fieldset,.field{margin-bottom:16px}.sheet{padding:22px}.sheethead{font-size:11px;letter-spacing:1px}#preview,#preview[lang="zh-CN"]{font-size:17px;min-height:120px}.actions{width:100%}.btn{flex:1;padding:10px 8px}.toolbar{padding-top:14px;gap:8px}#status:empty{display:none}footer{gap:6px}details{margin-top:26px}.segments button{font-size:14px}#preview.code{font-size:13px}}
+@media(max-width:370px){.nav button{font-size:12px}.brand{font-size:20px}.sheet{padding:18px}.btn{font-size:13px}.sheethead{flex-wrap:wrap;gap:4px}}
+@media(max-width:920px){.nav{gap:13px}.nav button{font-size:13px}.brand{font-size:20px}}
+@media(max-width:800px){.brand{font-size:19px}#language{max-width:120px;font-size:13px}.nav button{font-size:13px}.nav{gap:10px}}
+@media(max-width:740px){.brand{font-size:20px}#language{max-width:144px}.nav button{white-space:normal;font-size:14px}.btn{overflow-wrap:anywhere}.sheethead{gap:5px}}
+@media(max-width:403px){.brand{font-size:19px;gap:5px}.brand svg{width:27px}#language{max-width:115px;font-size:12px}.nav button{font-size:13px}}
+@media(max-width:360px){#language{max-width:98px}.brand{font-size:17px}.language svg{display:none}.nav{gap:4px}}
+@media print{#expand{display:none}body{background:white}.controls,.toolbar,header,.intro,details,footer,.sheethead,.sheet:before{display:none}.workspace{display:block}.sheet{border:0;padding:0;box-shadow:none}#preview.code,#preview.mail{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 40" fill="none" aria-hidden="true"><path d="M1 5h24v33H1z" fill="#174c43"/><path d="M7 1h19l8 8v24H7z" stroke="#174c43" stroke-width="1.7" fill="#fffefa"/><path d="M25.5 1v8.5H34M12 15h16m-16 5h16m-16 5h10" stroke="#174c43" stroke-width="1.7"/><path d="m24 32 11-12" stroke="#bb4427" stroke-width="4"/></svg>
+    NoClaude Papers
+  </div>
+  <nav aria-label="工具 / Tools" class="nav" id="nav">
+    <button data-view="notice" aria-pressed="true" data-i18n="paper">论文声明</button>
+    <button data-view="web" aria-pressed="false" data-i18n="web">网站规则</button>
+    <button data-view="mail" aria-pressed="false" data-i18n="mail">联系平台</button>
+  </nav>
+  <label class="language"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.8" ry="8.3"/><path d="M2 10h16"/></svg><select id="language" aria-label="界面语言"></select></label>
+</header>
+<main>
+  <div class="intro"><h1 id="title">论文抓取声明</h1><p id="lead"></p></div>
+  <noscript>请启用 JavaScript，或直接使用 templates 文件夹中的文本。 Enable JavaScript or use the files in templates.</noscript>
+  <div class="workspace">
+    <section aria-label="设置 / Settings" class="controls">
+      <label class="field" id="langs"><span class="label" data-i18n="language">输出语言</span><select id="locale"></select></label>
+      <div id="noticeOptions">
+        <fieldset><legend data-i18n="version">声明版本</legend>
+          <div class="segments" data-key="version"><button data-value="full" data-i18n="full">完整版</button><button data-value="short" data-i18n="short">简短版</button></div>
+          <p class="hint" id="variantHint"></p>
+        </fieldset>
+        <fieldset><legend data-i18n="format">输出格式</legend>
+          <div class="segments" data-key="format"><button data-value="txt" data-i18n="text">纯文本</button><button data-value="tex">LaTeX</button><button data-value="html">HTML</button></div>
+        </fieldset>
+      </div>
+      <div id="webOptions" hidden>
+        <fieldset><legend data-i18n="scope">限制哪些请求</legend>
+          <div class="segments" data-key="mode"><button data-value="all" data-i18n="all">全部已列标识</button><button data-value="training" data-i18n="training">仅训练抓取</button></div>
+          <p class="hint" id="modeHint"></p>
+        </fieldset>
+        <label class="field"><span class="label" data-i18n="paths">同一网站下的路径</span><textarea id="paths" spellcheck="false" autocomplete="off" rows="3" aria-describedby="pathHelp"></textarea>
+          <span class="hint" id="pathHelp" data-i18n="pathHelp">每行一条。目录以 / 结尾，文件可写 /论文/正文.pdf。请勿填写域名。</span></label>
+        <label class="field"><span class="label" data-i18n="file">配置文件</span><select id="kind">
+          <option value="robots" data-i18n="frag">1. robots.txt 片段</option>
+          <option value="http" data-i18n="http">2. Nginx · http 块</option>
+          <option value="server" data-i18n="server">3. Nginx · server 块</option>
+        </select></label>
+      </div>
+      <div id="mailOptions" hidden>
+        <label class="field"><span class="label" data-i18n="title">论文标题</span><input id="paper" autocomplete="off" maxlength="400" placeholder="…"></label>
+        <label class="field"><span class="label" data-i18n="url">DOI 或全文链接</span><input id="url" autocomplete="off" spellcheck="false" maxlength="800" placeholder="https://doi.org/…"></label>
+        <label class="field"><span class="label" data-i18n="extra">补充材料链接（可选）</span><input id="extra" autocomplete="off" spellcheck="false" maxlength="800" placeholder="https://…"></label>
+      </div>
+      <div class="note"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v6m0-10v2"/></svg><span id="note"></span></div>
+      <p hidden class="hint" id="translation" data-i18n="translated"></p>
+    </section>
+    <section class="output" aria-label="预览 / Preview">
+      <div class="sheet">
+        <div class="sheethead"><span id="tag">Rights reservation</span><span id="filename">notice.txt</span></div>
+        <div id="preview" tabindex="0" dir="auto"></div>
+        <button id="expand" aria-controls="preview" aria-expanded="false" hidden></button>
+      </div>
+      <div class="toolbar">
+        <span role="status" id="status"></span>
+        <div class="actions">
+          <button class="btn" id="save"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v4.5h16V13"/></svg><span data-i18n="download">下载文件</span></button>
+          <button class="btn primary" id="copy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.7"/><path d="M13 4V2H2v11h2"/></svg><span id="copyLabel">复制声明</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details id="help"><summary data-i18n="limits">哪些内容能得到保护？</summary>
+    <p data-i18n="rights">先核实每个版本和附件的权利归属。声明不能撤销 CC BY 等已有许可，也不能排除法定权利。对于已有开放授权的作品，可以请求平台自愿配合。</p>
+    <p data-i18n="merging">在每个文件域名的 /robots.txt 合并规则。专属组可能取代通配组，请保留原有的必要限制，检查更具体的 Allow 规则。</p>
+    <p data-i18n="cautions">两份 Nginx 配置必须配套使用，检查通过后再加载。共享缓存前也要做同样的检查。伪造标识、镜像和手动上传可能绕开限制。敏感文件应使用登录和权限验证。</p>
+    <p><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noreferrer" data-i18n="robots">Anthropic 爬虫说明</a> · <a href="https://support.claude.com/en/articles/18234133" target="_blank" rel="noreferrer" data-i18n="browsers">托管浏览器</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode.en" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+  </details>
+</main>
+<footer><span><svg width="15" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4.5 8V5a3.5 3.5 0 0 1 7 0v3M8 11v3"/></svg><span data-i18n="offline">本地生成，不上传论文或表单内容</span></span><span>NoClaude Papers &nbsp; 0.1 &nbsp; · &nbsp; <span data-i18n="independent">独立项目</span></span></footer>
+<script>
+// Shared by the downloadable page, the build script and the tests.
+// No network access. Keep paths literal in Nginx and URI-encode the robots rules.
+function createPapers(locales) {
+  "use strict";
+  function locale(tag) {
+    if (!Object.hasOwn(locales, tag)) throw Error("Unknown language: " + tag);
+    return locales[tag];
+  }
+  function chooseLanguage(tags) {
+    for (const tag of tags) {
+      if (Object.hasOwn(locales, tag)) return tag;
+      if (/^zh-(TW|HK|MO|Hant)(-|$)/i.test(tag)) return "zh-TW";
+      const base = tag.toLowerCase().split("-")[0];
+      const match = Object.keys(locales).find(k => k.toLowerCase().split("-")[0] === base);
+      if (match) return match;
+    }
+    return "en";
+  }
+  function forTex(text) {
+    const commands = {"\\": "\\textbackslash{}", "^": "\\textasciicircum{}", "~": "\\textasciitilde{}"};
+    return text.replace(/[\\#%&$_{}~^]/g, char => commands[char] || "\\" + char);
+  }
+  const defaults = "/papers/\n/supplements/";
+  const bots = ["ClaudeBot", "Claude-SearchBot", "Claude-User"];
+  function manuscript(lang, version, format) {
+    if (!["full", "short"].includes(version)) throw Error("Invalid notice version");
+    const text = locale(lang)[version];
+    if (format === "txt") return text;
+    if (format === "tex") return "\\par\\noindent " + forTex(text) + "\\par";
+    if (format === "html") {
+      const safe = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      return '<p lang="' + lang + '" class="rights-notice">\n  ' + safe + '\n</p>';
+    }
+    throw new Error("Invalid manuscript format");
+  }
+  function parsePaths(input) {
+    const lines = input.split(/\r?\n/).map(p => p.trim()).filter(Boolean);
+    const paths = [...new Set(lines.map(line => {
+      if (!line.startsWith("/") || /%2f/i.test(line)) throw new Error("path");
+      try { return decodeURIComponent(line); } catch { throw new Error("path"); }
+    }))];
+    if (!paths.length || paths.length > 30) throw new Error("count");
+    for (const p of paths) {
+      if (p.length > 240 || !/^\/[\p{L}\p{M}\p{N}._~/-]+$/u.test(p) ||
+          p.includes("//") || p.split("/").some(x => x === "." || x === "..") ||
+          /^\/robots\.txt(?:\/|$)/i.test(p)) throw new Error("path");
+    }
+    return paths;
+  }
+  function rules(input, mode = "all") {
+    const paths = parsePaths(input);
+    if (!["all", "training"].includes(mode)) throw new Error("mode");
+    const agents = mode === "all" ? bots : bots.slice(0, 1);
+    const tokens = mode === "all" ? agents.concat("Claude-Agent") : agents;
+    const disallow = [];
+    const patterns = [];
+    for (const p of paths) {
+      const dir = p.endsWith("/");
+      const stem = dir ? p.slice(0, -1) : p;
+      const encoded = encodeURI(stem);
+      if (dir) disallow.push("Disallow: " + encoded + "/");
+      // Match the bare directory or file, with or without a query string.
+      disallow.push("Disallow: " + encoded + "$", "Disallow: " + encoded + "?");
+      patterns.push("    ~^" + stem.replaceAll(".", "[.]") + (dir ? "(?:/|$)" : "$") + " 1;");
+    }
+    const robots = agents.map(a => "User-agent: " + a + "\n" + disallow.join("\n")).join("\n\n") + "\n";
+    const http = [
+      "# Include once inside http {}. Apply the server check only to the intended host.",
+      "map $http_user_agent $ncp_client {",
+      "    default 0;",
+      "    ~*(?:^|[^a-z0-9_-])(?:" + tokens.join("|") + ")(?:[^a-z0-9_-]|$) 1;",
+      "}",
+      "map $uri $ncp_path {",
+      "    default 0;",
+      "    /robots.txt 0;",
+      ...patterns,
+      "}",
+      'map "$ncp_client:$ncp_path" $ncp_deny {',
+      "    default 0;",
+      '    "1:1" 1;',
+      "}", ""
+    ].join("\n");
+    const server = [
+      "# Include in the target server {} before redirects or rewrites.",
+      "# Requires the matching http-level maps.",
+      "if ($ncp_deny) { return 403; }", ""
+    ].join("\n");
+    return { robots, http, server };
+  }
+  function letter(lang, {title = "", url = "", extra = ""} = {}) {
+    const clean = s => s.replace(/[\x00-\x1F\x7F]+/g, " ").trim();
+    const {full, ui, mail} = locale(lang);
+    const name = clean(title) || "[" + ui.title + "]";
+    const link = clean(url) || "[" + ui.url + "]";
+    const supplement = clean(extra);
+    return [
+      mail.subject.replace("{title}", () => name),
+      "", mail.greeting, "", mail.intro,
+      name, link, supplement ? ui.extra + " — " + supplement : null,
+      "", mail.request, "", full, "", mail.controls,
+      "", mail.confirm, "", mail.thanks, "[" + mail.signature + "]"
+    ].filter(line => line !== null).join("\n");
+  }
+  return { locales, defaults, bots, manuscript, parsePaths, rules, letter, chooseLanguage };
+}
+if (typeof module !== "undefined" && module.exports) module.exports = createPapers(require("./locales.js"));
+
+const Papers = createPapers({"zh-CN":{"name":"简体中文","full":"著作权人明确拒绝授权 Anthropic, PBC、其子公司、受其控制的关联方及代表上述任何一方行事的个人或实体，抓取、收集、复制、提取或以其他方式处理本论文或其补充材料。这项权利保留涵盖文本与数据挖掘、人工智能模型训练及评测。本声明仅涉及著作权人有权支配的权利，不限制法律、适用的许可协议或另行授权所允许的使用。","short":"著作权人明确拒绝授权 Anthropic、其子公司、受其控制的关联方及代表其行事的实体，收集、复制、提取或以其他方式处理本论文及其补充材料。","mail":{"subject":"申请限制 Anthropic 自动抓取《{title}》","greeting":"编辑部或论文库管理员，您好！","intro":"我想咨询贵平台收录的以下论文及其补充材料。","request":"烦请协助核对出版协议下我保留的权利，并确认能否在论文页面和相关文件中加入以下声明。","controls":"在平台政策和现有许可允许的范围内，烦请限制 ClaudeBot、Claude-SearchBot 和 Claude-User 访问全文、下载文件及补充材料，包括存放在其他域名上的副本。也请考虑限制带有 Claude-Agent 标识的托管浏览器，同时保持普通读者的访问方式不变。","confirm":"烦请告知可覆盖的网址、例外情况和生效时间。如需权利证明，我可以补充提供。","thanks":"感谢协助！","signature":"姓名与身份"},"ui":{"paper":"论文声明","web":"网站规则","mail":"联系平台","language":"输出语言","version":"声明版本","full":"完整版","short":"简短版","format":"输出格式","text":"纯文本","scope":"限制哪些请求","all":"全部已列标识","training":"仅训练抓取","paths":"同一网站下的路径","pathHelp":"每行一条。目录以 / 结尾，文件可写 /论文/正文.pdf。请勿填写域名。","file":"配置文件","fragment":"片段","block":"块","title":"论文标题","url":"DOI 或全文链接","extra":"补充材料链接","optional":"可选","download":"下载文件","limits":"哪些内容能得到保护？","rights":"先核实每个版本和附件的权利归属。声明不能撤销 CC BY 等已有许可，也不能排除法定例外。","merging":"在每个文件域名的 /robots.txt 合并规则。专属组可能取代通配组，请保留原有的必要限制，检查更具体的 Allow 规则。","cautions":"两份 Nginx 配置须配套使用。共享缓存前也要做同样的检查。伪造标识、镜像和手动上传可能绕开限制。敏感文件应使用登录和权限验证。","robots":"Anthropic 爬虫说明","browsers":"托管浏览器","offline":"本地生成，不上传论文或表单内容","independent":"独立项目","heading":"论文抓取声明","description":"向 Anthropic 说明你为论文和补充材料保留的权利。","reservation":"权利保留声明","fullHint":"写明训练、评测和数据挖掘，保留既有许可和法定例外。","shortHint":"适合篇幅有限的脚注。已有许可和法定例外仍然有效。","texHint":"请使用支持所选语言的字体和模板。XeLaTeX 支持 Unicode。","note":"先确认你有权作出声明，并核对期刊条款。要限制实际下载，请打开“网站规则”。","copyNotice":"复制声明","webLead":"为你管理的网站生成规则。只保护列出的目录和文件，其他页面保持原样。","allHint":"限制训练、搜索和代读。Nginx 还会拦截带有 Claude-Agent 标识的托管浏览器。","trainingHint":"仅限制 ClaudeBot，保留 Claude 搜索和代读。","robotsHint":"合并到站点根目录的 /robots.txt，保留现有规则。要拒绝下载，还需配套使用两份 Nginx 配置。","nginxHint":"两份配置需配套加载。先运行 nginx -t，确保 /robots.txt 仍可读。","copyRules":"复制规则","count":"请填写 1 至 30 条路径。","badPath":"以 / 开头。可用各语言文字、数字和 . _ ~ - /，最多 240 个字符。不填域名、根目录、/robots.txt、查询参数或相对路径。","mailHeading":"联系托管平台","mailLead":"为期刊编辑部或论文库管理员准备申请信。填入公开信息后，复制到你的邮箱。","draft":"邮件草稿","mailHint":"首行是邮件主题。发送前请补全署名、核对内容。此工具不会发送邮件。","copyMail":"复制申请信","copied":"已复制","manual":"文字已选中，请手动复制。","downloaded":"已请求下载","translated":"译文仅供参考，请在发表前审校。","uiLanguage":"界面语言","preview":"预览","settings":"设置","tools":"工具","more":"展开全文","less":"收起"}},"zh-TW":{"name":"繁體中文","full":"著作權人明確拒絕授權 Anthropic, PBC、其子公司、受其控制的關係企業，以及代表上述任一方行事的個人或實體，爬取、蒐集、重製、擷取或以其他方式處理本論文或其補充資料。此項權利保留涵蓋文字與資料探勘、人工智慧模型訓練及評測。本聲明僅涉及著作權人有權行使的權利，不限制法律、適用的授權條款或另行授權所允許的使用。","short":"著作權人明確拒絕授權 Anthropic、其子公司、受其控制的關係企業及代表其行事的實體，蒐集、重製、擷取或以其他方式處理本論文及其補充資料。","mail":{"subject":"申請限制 Anthropic 自動爬取《{title}》","greeting":"編輯部或典藏庫管理員您好！","intro":"我想詢問貴平台收錄的以下論文及其補充資料。","request":"煩請協助確認我依出版合約保留的權利，並告知能否在論文頁面和相關檔案中加入以下聲明。","controls":"在平台政策和現有授權允許的範圍內，煩請限制 ClaudeBot、Claude-SearchBot 和 Claude-User 存取全文、下載檔案及補充資料，包括存放於其他主機的副本。也請考慮限制帶有 Claude-Agent 識別碼的代管瀏覽器，並維持一般讀者的存取方式。","confirm":"煩請告知適用的網址、例外情形及生效日期。如需權利證明，我可以另行提供。","thanks":"感謝協助！","signature":"姓名與身分"},"ui":{"paper":"論文聲明","web":"網站規則","mail":"聯絡平台","language":"輸出語言","version":"聲明版本","full":"完整版","short":"簡短版","format":"輸出格式","text":"純文字","scope":"限制哪些請求","all":"所有列出的類型","training":"僅限訓練爬蟲","paths":"同一網站的路徑","pathHelp":"每行一條。目錄以 / 結尾，檔案可寫 /論文/全文.pdf。請勿輸入網域。","file":"設定檔","fragment":"片段","block":"區塊","title":"論文標題","url":"DOI 或全文連結","extra":"補充資料連結","optional":"選填","download":"下載檔案","limits":"保護範圍有哪些限制？","rights":"請核實每個版本及附件的權利歸屬。聲明無法撤銷 CC BY 等現有授權，也無法排除法定例外。","merging":"在每個檔案網域的 /robots.txt 合併規則。專屬群組可能取代 * 群組，請保留必要限制並檢查更具體的 Allow 規則。","cautions":"兩份 Nginx 設定檔須搭配使用。請在共用快取之前進行相同檢查。偽造識別碼、鏡像網站和手動上傳可能避開限制。敏感檔案應採用身分驗證。","robots":"Anthropic 爬蟲說明","browsers":"代管瀏覽器","offline":"在本機產生，不上傳論文或表單內容","independent":"獨立專案","heading":"論文爬取聲明","description":"向 Anthropic 說明你為論文和補充資料保留的權利。","reservation":"權利保留聲明","fullHint":"涵蓋訓練、評測和資料探勘，保留既有授權和法定例外。","shortHint":"適合簡短註腳。現有授權和法定例外仍然有效。","texHint":"請使用支援所選語言的字型與範本。XeLaTeX 支援 Unicode。","note":"先核對權利和期刊條款。若要限制實際下載，請開啟「網站規則」。","copyNotice":"複製聲明","webLead":"為你管理的網站產生規則。只保護列出的目錄和檔案，其他頁面維持原狀。","allHint":"限制訓練、搜尋和代讀。Nginx 也會阻擋帶有 Claude-Agent 識別碼的代管瀏覽器。","trainingHint":"只限制 ClaudeBot，保留 Claude 搜尋和代讀。","robotsHint":"請合併到各網站現有的 /robots.txt。拒絕下載還需要兩份 Nginx 設定檔。","nginxHint":"請搭配使用兩份設定檔。先執行 nginx -t，並確保 /robots.txt 可讀。","copyRules":"複製規則","count":"請輸入 1 至 30 條路徑。","badPath":"以 / 開頭。可用各語言文字、數字和 . _ ~ - /，最多 240 個字元。不含網域、根目錄、/robots.txt、查詢參數或相對路徑。","mailHeading":"聯絡代管平台","mailLead":"為期刊編輯部或典藏庫管理員準備申請信。填入公開資訊後，複製到你的電子郵件。","draft":"郵件草稿","mailHint":"首行為主旨。寄出前請署名並核對內容。此工具不會寄信。","copyMail":"複製申請信","copied":"已複製","manual":"文字已選取，請手動複製。","downloaded":"已要求下載","translated":"譯文僅供參考，發表前請審校。","uiLanguage":"介面語言","preview":"預覽","settings":"設定","tools":"工具","more":"展開全文","less":"收合"}},"en":{"name":"English","full":"The copyright holders expressly withhold permission from Anthropic, PBC, its subsidiaries and controlled affiliates, and anyone acting on their behalf to crawl, collect, reproduce, extract, or otherwise process this publication or its supplementary materials. This reservation includes text and data mining, AI training, and model evaluation. It applies only to rights the copyright holders control and does not limit uses permitted by law, an applicable license, or separate authorization.","short":"The copyright holders expressly withhold permission from Anthropic, its subsidiaries, controlled affiliates, and entities acting on its behalf to collect, reproduce, extract, or otherwise process this publication and its supplementary materials.","mail":{"subject":"Request to restrict automated access by Anthropic to {title}","greeting":"Dear repository or editorial team,","intro":"I am writing about the following publication on your platform.","request":"Could you check which rights I retain under the publication agreement and whether you can display the notice below on the article page and in the relevant files?","controls":"Where your policies and existing licenses permit, please restrict ClaudeBot, Claude-SearchBot and Claude-User on the full text, downloads and supplements, including copies on separate file hosts. Please also consider restricting hosted browsers identified as Claude-Agent. Please keep ordinary reader access unchanged.","confirm":"Could you confirm which URLs you can cover, any exceptions and the effective date? I can provide proof of authority if needed.","thanks":"Thank you,","signature":"Name and role"},"ui":{"paper":"Paper notice","web":"Website rules","mail":"Host request","language":"Output language","version":"Wording","full":"Full","short":"Short","format":"Format","text":"Plain text","scope":"Requests to restrict","all":"All listed clients","training":"Training only","paths":"Paths on one host","pathHelp":"One per line. End folders with / or name a file like /étude.pdf. Omit the domain.","file":"Configuration file","fragment":"snippet","block":"block","title":"Paper title","url":"DOI or full-text URL","extra":"Supplement URL","optional":"Optional","download":"Download","limits":"How far does this protection go?","rights":"Check the rights for every version and supplement. A notice cannot cancel an existing license such as CC BY or a statutory exception.","merging":"Merge the rules into /robots.txt on every file host. A named group may replace the * group. Preserve relevant restrictions and check for more specific Allow rules.","cautions":"Install both Nginx files together. Apply equivalent checks before shared caches. Disguised clients, copies on other sites and manual uploads can escape these controls. Require authentication for confidential files.","robots":"Anthropic crawler guide","browsers":"Hosted browsers","offline":"Runs locally. No uploads or analytics.","independent":"Independent project","heading":"Paper rights notice","description":"State which rights you reserve against Anthropic for your paper and supplements.","reservation":"Rights reservation","fullHint":"Covers mining, training and evaluation. Preserves existing permissions and legal exceptions.","shortHint":"For a short footnote. Existing licenses and legal exceptions still apply.","texHint":"Use a compatible template and fonts for the chosen language. XeLaTeX supports Unicode.","note":"Check your rights and the publisher’s terms. For download controls, open Website rules.","copyNotice":"Copy notice","webLead":"Choose files or folders on a site you manage. The rules target only those paths.","allHint":"Restrict training, search and user retrieval. Nginx also blocks hosted Claude-Agent browsers.","trainingHint":"Restrict ClaudeBot and keep Claude search and user retrieval available.","robotsHint":"Merge into the existing /robots.txt on each host. For HTTP blocking, install both Nginx files.","nginxHint":"Use both Nginx files. Test with nginx -t before reloading. Keep /robots.txt accessible.","copyRules":"Copy rules","count":"Enter 1 to 30 paths.","badPath":"Start with / and use letters, numbers or . _ ~ - / (up to 240 characters). Exclude domains, the root, /robots.txt, queries and relative paths.","mailHeading":"Contact your host","mailLead":"Prepare a request for a journal or repository. Use public details and copy the draft into your email.","draft":"Email draft","mailHint":"The first line is the subject. Sign and review the text before sending. This tool does not send email.","copyMail":"Copy draft","copied":"Copied","manual":"Text selected. Copy manually.","downloaded":"Download requested","translated":"Review translations before publication.","uiLanguage":"Interface language","preview":"Preview","settings":"Settings","tools":"Tools","more":"Show full text","less":"Show less"}},"ja":{"name":"日本語","full":"著作権者は、Anthropic, PBC、その子会社、同社が支配する関連会社、およびこれらのいずれかを代理して行動する個人または組織に対し、本論文またはその補足資料のクロール、収集、複製、抽出その他の処理を許諾しないことを明示します。この権利の留保は、テキストおよびデータのマイニング、AI の学習、モデルの評価を含みます。本声明は、著作権者が管理する権利にのみ適用され、法令、適用されるライセンスまたは個別の許諾に基づく利用を制限しません。","short":"著作権者は、Anthropic、その子会社、同社が支配する関連会社および同社を代理する組織に対し、本論文および補足資料の収集、複製、抽出その他の処理を許諾しないことを明示します。","mail":{"subject":"論文「{title}」への Anthropic による自動アクセス制限のお願い","greeting":"編集部・リポジトリ管理者様","intro":"貴サイトに掲載されている次の論文についてご相談いたします。","request":"出版契約上、私にどのような権利が残っているかご確認いただけますか。併せて、論文ページと関連ファイルに以下の声明を掲載できるかお知らせください。","controls":"貴サイトの方針と既存のライセンスが許す範囲で、別のホスト上の複製を含め、全文、配布ファイル、補足資料への ClaudeBot、Claude-SearchBot、Claude-User のアクセス制限をお願いいたします。Claude-Agent を名乗るホスト型ブラウザーの制限もご検討ください。一般読者のアクセスは従来どおり維持してください。","confirm":"対象 URL、例外、適用開始日をお知らせいただければ幸いです。必要に応じて権限を示す資料を提出いたします。","thanks":"どうぞよろしくお願いいたします。","signature":"氏名・立場"},"ui":{"paper":"論文の声明","web":"サイトの設定","mail":"掲載先への依頼","language":"出力言語","version":"声明の長さ","full":"詳細版","short":"短縮版","format":"形式","text":"テキスト","scope":"制限するアクセス","all":"全対象","training":"学習用のみ","paths":"同じホストのパス","pathHelp":"1 行に 1 件。ディレクトリは / で終え、ファイルは /論文/本文.pdf のように指定してください。","file":"設定ファイル","fragment":"抜粋","block":"ブロック","title":"論文名","url":"DOI または全文の URL","extra":"補足資料の URL","optional":"任意","download":"ダウンロード","limits":"保護できる範囲は？","rights":"各版と補足資料の権利を確認してください。声明によって CC BY などの既存の許諾や法定の例外を無効にはできません。","merging":"各ホストの /robots.txt に統合してください。個別のグループが * グループに優先する場合があります。既存の制限を維持し、より具体的な Allow ルールも確認してください。","cautions":"両方の Nginx 設定を使い、共有キャッシュの手前でも検査します。識別子の偽装、転載、手動アップロードは防げません。機密資料には認証が必要です。","robots":"Anthropic クローラーの説明","browsers":"ホスト型ブラウザー","offline":"端末内で生成。アップロードや行動分析なし。","independent":"独立プロジェクト","heading":"論文の権利留保","description":"論文と補足資料について Anthropic に対して留保する権利を明示します。","reservation":"権利留保声明","fullHint":"マイニング、学習、評価を明示し、既存の許諾と法定の例外を尊重します。","shortHint":"短い脚注向けです。既存の許諾と法定の例外は有効です。","texHint":"出力言語に対応したフォントとテンプレートをお使いください。XeLaTeX は Unicode に対応しています。","note":"権利と出版条件を確認してください。ダウンロードを制限するには「サイトの設定」を開きます。","copyNotice":"声明をコピー","webLead":"管理するサイトのファイルやディレクトリを指定します。設定は指定したパスにのみ適用されます。","allHint":"学習、検索、利用者による取得を制限します。Nginx は Claude-Agent も拒否します。","trainingHint":"ClaudeBot のみを制限し、Claude の検索や閲覧は維持します。","robotsHint":"各ホストの /robots.txt に統合します。拒否応答には両方の Nginx 設定も必要です。","nginxHint":"設定は 2 点一組です。再読み込み前に nginx -t を実行し、/robots.txt を公開したままにします。","copyRules":"設定をコピー","count":"パスを 1～30 件入力してください。","badPath":"/ で始め、各言語の文字、数字、記号 . _ ~ - / を使用してください。最大 240 文字。ドメイン、ルート、/robots.txt、クエリ、相対パスは除きます。","mailHeading":"掲載先への依頼","mailLead":"学術誌やリポジトリへの依頼文を作成します。公開情報を入力し、メールにコピーしてください。","draft":"メール下書き","mailHint":"1 行目が件名です。署名を加え内容を確認してください。このツールはメールを送信しません。","copyMail":"依頼文をコピー","copied":"コピーしました","manual":"選択した文章を手動でコピーしてください。","downloaded":"ダウンロード要求済み","translated":"翻訳は参考用です。掲載前にご確認ください。","uiLanguage":"表示言語","preview":"プレビュー","settings":"設定","tools":"ツール","more":"全文を表示","less":"折りたたむ"}},"ko":{"name":"한국어","full":"저작권자는 Anthropic, PBC와 그 자회사 및 지배하에 있는 계열사, 그리고 이들 중 어느 한 곳을 대리하는 개인이나 단체에 이 논문 또는 보충 자료의 크롤링, 수집, 복제, 추출 또는 기타 처리를 허락하지 않음을 명시합니다. 이러한 권리 유보는 텍스트 및 데이터 마이닝, AI 학습, 모델 평가를 포함합니다. 이 고지는 저작권자가 행사할 수 있는 권리에만 적용되며, 법률이나 적용되는 라이선스 또는 별도의 허락에 따라 허용되는 이용을 제한하지 않습니다.","short":"저작권자는 Anthropic과 그 자회사 및 지배하에 있는 계열사, 그리고 Anthropic을 대리하는 단체에 이 논문과 보충 자료의 수집, 복제, 추출 또는 기타 처리를 허락하지 않음을 명시합니다.","mail":{"subject":"Anthropic의 자동 접근 제한 요청 — {title}","greeting":"편집부 또는 저장소 관리자님께","intro":"귀 플랫폼에 게시된 다음 논문에 관해 문의드립니다.","request":"출판 계약에 따라 제게 남아 있는 권리가 무엇인지, 논문 페이지와 관련 파일에 아래 고지를 추가할 수 있는지 확인 부탁드립니다.","controls":"플랫폼 정책과 기존 라이선스가 허용하는 범위에서 별도 서버의 사본을 포함하여 논문 전문, 다운로드 파일 및 보충 자료에 대한 ClaudeBot, Claude-SearchBot, Claude-User의 접근을 제한해 주시기 바랍니다. Claude-Agent로 식별되는 호스팅 브라우저도 제한할 수 있는지 검토해 주십시오. 일반 독자의 접근 방식은 유지해 주시기 바랍니다.","confirm":"적용할 수 있는 URL, 예외 사항 및 시행일을 알려 주시면 감사하겠습니다. 필요한 경우 권한 증빙을 제공하겠습니다.","thanks":"감사합니다.","signature":"이름 및 자격"},"ui":{"paper":"논문 고지","web":"사이트 규칙","mail":"플랫폼 문의","language":"출력 언어","version":"고지 유형","full":"전체","short":"요약","format":"출력 형식","text":"일반 텍스트","scope":"제한 대상","all":"목록 전체","training":"학습용만","paths":"같은 호스트의 경로","pathHelp":"한 줄에 하나씩 입력하세요. 디렉터리는 /로 끝내고 파일은 /연구/논문.pdf처럼 적습니다.","file":"설정 파일","fragment":"일부","block":"블록","title":"논문 제목","url":"DOI 또는 전문 URL","extra":"보충 자료 URL","optional":"선택","download":"다운로드","limits":"어디까지 보호할 수 있나요?","rights":"각 버전과 보충 자료의 권리를 확인하세요. 고지로 CC BY 같은 기존 라이선스를 취소하거나 법정 예외를 배제할 수 없습니다.","merging":"각 호스트의 /robots.txt에 규칙을 병합하세요. 특정 그룹이 * 그룹을 대체할 수 있습니다. 필요한 기존 제한을 유지하고 더 구체적인 Allow 규칙을 확인하세요.","cautions":"두 Nginx 설정을 함께 사용하고 공유 캐시 앞에서도 같은 검사를 적용하세요. 식별자 위조, 미러 사이트, 직접 업로드는 막지 못할 수 있습니다. 기밀 파일에는 인증이 필요합니다.","robots":"Anthropic 크롤러 안내","browsers":"호스팅 브라우저","offline":"기기에서만 생성하며 업로드하거나 추적하지 않습니다.","independent":"독립 프로젝트","heading":"논문 크롤링 권리 고지","description":"논문과 보충 자료에 대해 Anthropic을 상대로 유보하는 권리를 명시하세요.","reservation":"권리 유보 고지","fullHint":"마이닝, 학습 및 평가를 명시하고 기존 허락과 법정 예외를 유지합니다.","shortHint":"짧은 각주에 적합합니다. 기존 라이선스와 법정 예외는 유효합니다.","texHint":"해당 언어를 지원하는 글꼴과 서식을 사용하세요. XeLaTeX은 유니코드를 지원합니다.","note":"출판 조건과 권리를 확인하세요. 실제 다운로드를 제한하려면 사이트 규칙을 여세요.","copyNotice":"고지 복사","webLead":"관리하는 사이트의 디렉터리나 파일을 선택하세요. 지정한 경로에만 적용됩니다.","allHint":"학습, 검색, 사용자 요청에 따른 가져오기를 제한합니다. Nginx는 Claude-Agent도 차단합니다.","trainingHint":"ClaudeBot만 제한합니다. Claude 검색 및 사용자 요청은 유지합니다.","robotsHint":"각 호스트의 기존 /robots.txt에 병합하세요. 요청을 거부하려면 Nginx 설정 두 개도 필요합니다.","nginxHint":"두 설정을 같이 쓰세요. 다시 로드하기 전에 nginx -t로 검사하고 /robots.txt 접근을 유지하세요.","copyRules":"규칙 복사","count":"경로를 1~30개 입력하세요.","badPath":"/로 시작하고 문자, 숫자와 . _ ~ - / 만 사용하세요. 최대 240자입니다. 도메인, 사이트 루트, /robots.txt, 쿼리, 상대 경로는 제외하세요.","mailHeading":"플랫폼에 문의하기","mailLead":"학술지나 저장소에 보낼 요청서입니다. 공개 정보를 입력한 뒤 이메일에 복사하세요.","draft":"이메일 초안","mailHint":"첫 줄은 제목입니다. 서명과 내용을 확인하세요. 이 도구는 이메일을 발송하지 않습니다.","copyMail":"요청서 복사","copied":"복사됨","manual":"선택한 텍스트를 직접 복사하세요.","downloaded":"다운로드 요청됨","translated":"번역은 참고용입니다. 게재 전에 검토하세요.","uiLanguage":"화면 언어","preview":"미리 보기","settings":"설정","tools":"도구","more":"전체 보기","less":"접기"}},"fr":{"name":"Français","full":"Les titulaires des droits d’auteur refusent expressément à Anthropic, PBC, à ses filiales, aux sociétés affiliées qu’elle contrôle et à toute personne agissant pour le compte de l’une de ces entités l’autorisation de parcourir par robot, de collecter, de reproduire, d’extraire ou de traiter de toute autre manière cette publication ou ses compléments. Cette réserve couvre la fouille de textes et de données, l’entraînement de systèmes d’IA et l’évaluation de modèles. Elle porte uniquement sur les droits dont les titulaires disposent et ne limite aucun usage autorisé par la loi, une licence applicable ou une autorisation distincte.","short":"Les titulaires des droits d’auteur refusent expressément à Anthropic, à ses filiales, aux sociétés affiliées qu’elle contrôle et aux entités agissant pour son compte l’autorisation de collecter, de reproduire, d’extraire ou de traiter de toute autre manière cette publication et ses compléments.","mail":{"subject":"Demande de limitation de l’accès automatisé par Anthropic à « {title} »","greeting":"Madame, Monsieur,","intro":"Je vous contacte au sujet de la publication suivante hébergée sur votre plateforme.","request":"Pourriez-vous vérifier les droits que je conserve au titre du contrat de publication et me dire si vous pouvez insérer la mention suivante sur la page de l’article et dans les fichiers concernés ?","controls":"Dans la mesure permise par vos règles et les licences en vigueur, merci de limiter l’accès de ClaudeBot, Claude-SearchBot et Claude-User au texte intégral, aux téléchargements et aux compléments, y compris les copies sur d’autres serveurs. Pourriez-vous également envisager de limiter les navigateurs hébergés identifiés par Claude-Agent ? Merci de préserver l’accès habituel du lectorat.","confirm":"Pourriez-vous confirmer les URL couvertes, les exceptions et la date de prise d’effet ? Je peux fournir un justificatif de mes droits si nécessaire.","thanks":"Je vous remercie par avance.","signature":"Nom et qualité"},"ui":{"paper":"Mention","web":"Règles du site","mail":"Demande","language":"Langue du texte","version":"Version","full":"Complète","short":"Courte","format":"Format","text":"Texte brut","scope":"Accès à limiter","all":"Tous les agents cités","training":"Entraînement seul","paths":"Chemins sur un même hôte","pathHelp":"Un chemin par ligne. Terminez les dossiers par / ou indiquez un fichier comme /étude.pdf. Sans domaine.","file":"Fichier de configuration","fragment":"extrait","block":"bloc","title":"Titre de l’article","url":"DOI ou URL du texte intégral","extra":"URL des compléments","optional":"facultatif","download":"Télécharger","limits":"Quelles sont les limites de la protection ?","rights":"Vérifiez les droits sur chaque version et complément. Une mention ne révoque aucune licence existante telle que CC BY et ne supprime aucune exception légale.","merging":"Intégrez les règles dans /robots.txt sur chaque hôte. Un groupe nommé peut remplacer le groupe *. Conservez les restrictions nécessaires et vérifiez les règles Allow plus précises.","cautions":"Installez les deux fichiers Nginx. Appliquez les mêmes contrôles en amont des caches partagés. Les faux identifiants, copies et envois manuels peuvent échapper aux règles. Exigez une authentification pour les fichiers confidentiels.","robots":"Robots d’Anthropic","browsers":"Navigateurs hébergés","offline":"Traitement local sans envoi de données ni suivi","independent":"Projet indépendant","heading":"Réserve de droits","description":"Précisez les droits que vous réservez vis-à-vis d’Anthropic sur l’article et ses compléments.","reservation":"Réserve de droits","fullHint":"Couvre la fouille, l’entraînement et l’évaluation. Respecte les autorisations et les exceptions légales.","shortHint":"Pour une note en bas de page. Les licences et exceptions légales restent valables.","texHint":"Utilisez des polices et un modèle adaptés à la langue choisie. XeLaTeX prend en charge Unicode.","note":"Vérifiez vos droits et le contrat d’édition. Pour restreindre les téléchargements, ouvrez Règles du site.","copyNotice":"Copier le texte","webLead":"Choisissez les dossiers ou fichiers du site que vous gérez. Seuls ces chemins seront concernés.","allHint":"Limite l’entraînement, la recherche et la consultation à la demande. Nginx bloque aussi Claude-Agent.","trainingHint":"Seul ClaudeBot est visé. La recherche et la consultation restent possibles.","robotsHint":"Fusionnez avec /robots.txt sur chaque hôte. Pour bloquer les requêtes HTTP, installez les deux fichiers Nginx.","nginxHint":"Utilisez les deux fichiers. Lancez nginx -t avant de recharger et gardez /robots.txt accessible.","copyRules":"Copier les règles","count":"Indiquez de 1 à 30 chemins.","badPath":"Commencez par / et utilisez des lettres, chiffres ou . _ ~ - / (240 caractères au plus). Excluez le domaine, la racine, /robots.txt, les paramètres et les chemins relatifs.","mailHeading":"Contacter la plateforme","mailLead":"Préparez une demande pour la revue ou le dépôt. Saisissez les informations publiques et copiez le brouillon dans votre messagerie.","draft":"Brouillon","mailHint":"La première ligne est l’objet. Relisez et signez avant envoi. Cet outil n’envoie aucun courriel.","copyMail":"Copier le texte","copied":"Copié","manual":"Sélection prête. Copiez le texte manuellement.","downloaded":"Téléchargement demandé","translated":"Faites relire les traductions avant publication.","uiLanguage":"Langue de l’interface","preview":"Aperçu","settings":"Réglages","tools":"Outils","more":"Afficher tout le texte","less":"Réduire"}},"de":{"name":"Deutsch","full":"Die Urheberrechtsinhaber verweigern Anthropic, PBC, dessen Tochterunternehmen, den von Anthropic kontrollierten verbundenen Unternehmen und allen in deren Auftrag Handelnden ausdrücklich die Erlaubnis, diese Publikation oder ihr Zusatzmaterial automatisiert abzurufen, zu sammeln, zu vervielfältigen, zu extrahieren oder anderweitig zu verarbeiten. Dieser Vorbehalt umfasst Text- und Data-Mining, KI-Training und Modellevaluierung. Er betrifft nur Rechte, über die die Urheberrechtsinhaber verfügen können. Gesetzlich, durch eine geltende Lizenz oder durch gesonderte Zustimmung erlaubte Nutzungen bleiben unberührt.","short":"Die Urheberrechtsinhaber verweigern Anthropic, dessen Tochterunternehmen, den von Anthropic kontrollierten verbundenen Unternehmen und den in seinem Auftrag handelnden Organisationen ausdrücklich die Erlaubnis, diese Publikation und ihr Zusatzmaterial zu sammeln, zu vervielfältigen, zu extrahieren oder anderweitig zu verarbeiten.","mail":{"subject":"Bitte um Beschränkung des automatisierten Zugriffs durch Anthropic auf „{title}“","greeting":"Sehr geehrtes Redaktions- oder Repositoriumsteam,","intro":"ich wende mich wegen der folgenden Publikation auf Ihrer Plattform an Sie.","request":"Könnten Sie bitte prüfen, welche Rechte mir laut Publikationsvertrag verbleiben und ob Sie den folgenden Hinweis auf der Artikelseite und in den betreffenden Dateien aufnehmen können?","controls":"Soweit Ihre Richtlinien und geltende Lizenzen es zulassen, bitte ich Sie, den Zugriff von ClaudeBot, Claude-SearchBot und Claude-User auf Volltext, Downloads und Zusatzmaterial einschließlich Kopien auf anderen Servern zu beschränken. Bitte prüfen Sie dies auch für gehostete Browser mit der Kennung Claude-Agent. Der reguläre Lesezugriff soll erhalten bleiben.","confirm":"Bitte teilen Sie mir mit, für welche URLs dies ab wann möglich ist und welche Ausnahmen gelten. Bei Bedarf weise ich meine Berechtigung nach.","thanks":"Vielen Dank und freundliche Grüße","signature":"Name und Funktion"},"ui":{"paper":"Hinweis","web":"Webregeln","mail":"Anfrage","language":"Ausgabesprache","version":"Fassung","full":"Volltext","short":"Kurztext","format":"Format","text":"Text","scope":"Zugriff beschränken","all":"Alle genannten","training":"Nur Training","paths":"Pfade auf einem Host","pathHelp":"Ein Pfad pro Zeile. Ordner enden auf /, Dateien etwa /beiträge.pdf. Keine Domains.","file":"Konfigurationsdatei","fragment":"Auszug","block":"Block","title":"Titel des Beitrags","url":"DOI oder Volltext-URL","extra":"URL des Zusatzmaterials","optional":"optional","download":"Herunterladen","limits":"Wie weit reicht der Schutz?","rights":"Prüfen Sie die Rechte an jeder Fassung und allen Beilagen. Ein Hinweis hebt weder bestehende Lizenzen wie CC BY noch gesetzliche Ausnahmen auf.","merging":"Übernehmen Sie die Regeln auf jedem Host in /robots.txt. Eine benannte Gruppe kann die Gruppe * ersetzen. Behalten Sie nötige Einschränkungen bei und prüfen Sie spezifischere Allow-Regeln.","cautions":"Beide Nginx-Dateien gehören zusammen. Prüfen Sie Anfragen auch vor gemeinsamen Caches. Falsche Kennungen, Kopien und manuelle Uploads können den Schutz umgehen. Vertrauliche Dateien erfordern eine Anmeldung.","robots":"Anthropic-Crawler","browsers":"Gehostete Browser","offline":"Lokale Verarbeitung ohne Uploads oder Tracking","independent":"Unabhängiges Projekt","heading":"Rechte an Publikationen","description":"Halten Sie fest, welche Rechte Sie gegenüber Anthropic an Ihrer Publikation und am Zusatzmaterial vorbehalten.","reservation":"Rechtevorbehalt","fullHint":"Bezieht Mining, Training und Evaluierung ein. Bestehende Erlaubnisse und Ausnahmen bleiben bestehen.","shortHint":"Für kurze Fußnoten. Lizenzen und gesetzliche Ausnahmen gelten weiterhin.","texHint":"Nutzen Sie passende Schriften und Vorlagen. XeLaTeX unterstützt Unicode.","note":"Prüfen Sie Rechte und Verlagsbedingungen. Unter Webregeln können Sie Downloads einschränken.","copyNotice":"Text kopieren","webLead":"Wählen Sie Dateien oder Ordner auf Ihrer Website. Die Regeln betreffen nur die genannten Pfade.","allHint":"Beschränkt Training, Suche und nutzergesteuerte Abrufe. Nginx blockiert auch Claude-Agent.","trainingHint":"Nur ClaudeBot wird erfasst. Suche und Abrufe durch Nutzer bleiben möglich.","robotsHint":"In die bestehende /robots.txt jedes Hosts einfügen. Für HTTP-Sperren beide Nginx-Dateien verwenden.","nginxHint":"Beide Dateien verwenden. Vor dem Neuladen nginx -t ausführen und /robots.txt zugänglich lassen.","copyRules":"Regeln kopieren","count":"1 bis 30 Pfade angeben.","badPath":"Mit / beginnen. Nur Buchstaben, Ziffern und . _ ~ - / verwenden, maximal 240 Zeichen. Keine Domains, Wurzelpfade, /robots.txt, Abfrageparameter oder relativen Pfade.","mailHeading":"Anfrage an die Plattform","mailLead":"Schreiben Sie der Zeitschrift oder dem Repositorium. Tragen Sie öffentliche Angaben ein und kopieren Sie den Entwurf in Ihre E-Mail.","draft":"E-Mail-Entwurf","mailHint":"Die erste Zeile ist der Betreff. Vor dem Versand prüfen und unterschreiben. Hier wird keine E-Mail versendet.","copyMail":"Text kopieren","copied":"Kopiert","manual":"Text ausgewählt. Bitte manuell kopieren.","downloaded":"Download angefordert","translated":"Übersetzungen vor der Veröffentlichung prüfen.","uiLanguage":"Schnittstellensprache","preview":"Vorschau","settings":"Einstellungen","tools":"Werkzeuge","more":"Alles anzeigen","less":"Weniger anzeigen"}},"es":{"name":"Español","full":"Los titulares de los derechos de autor deniegan expresamente a Anthropic, PBC, a sus filiales, a las entidades vinculadas que controla y a quienes actúen en nombre de cualquiera de ellas el permiso para rastrear, recopilar, reproducir, extraer o tratar de cualquier otra forma esta publicación o sus materiales complementarios. Esta reserva abarca la minería de textos y datos, el entrenamiento de sistemas de IA y la evaluación de modelos. Se limita a los derechos de los que pueden disponer los titulares y no restringe los usos permitidos por la ley, por una licencia aplicable o por una autorización independiente.","short":"Los titulares de los derechos de autor deniegan expresamente a Anthropic, a sus filiales, a las entidades vinculadas que controla y a las entidades que actúen en su nombre el permiso para recopilar, reproducir, extraer o tratar de cualquier otra forma esta publicación y sus materiales complementarios.","mail":{"subject":"Solicitud de restricción del acceso automatizado de Anthropic a «{title}»","greeting":"Estimado equipo editorial o del repositorio,","intro":"Me pongo en contacto con ustedes acerca de la siguiente publicación alojada en su plataforma.","request":"¿Podrían comprobar qué derechos conservo en virtud del contrato de publicación y si pueden incluir el siguiente aviso en la página del artículo y los archivos correspondientes?","controls":"Si sus políticas y las licencias vigentes lo permiten, les solicito que restrinjan el acceso de ClaudeBot, Claude-SearchBot y Claude-User al texto completo, a las descargas y a los materiales complementarios, incluidas las copias en otros servidores. Les ruego que consideren también limitar los navegadores alojados identificados como Claude-Agent. Les pido que mantengan el acceso habitual de los lectores.","confirm":"¿Podrían confirmar las URL cubiertas, las excepciones y la fecha de entrada en vigor? Puedo acreditar mis derechos si lo necesitan.","thanks":"Muchas gracias por su ayuda.","signature":"Nombre y cargo"},"ui":{"paper":"Aviso","web":"Reglas del sitio","mail":"Solicitud","language":"Idioma del texto","version":"Versión","full":"Completa","short":"Breve","format":"Formato","text":"Texto sin formato","scope":"Acceso que se restringirá","all":"Todos los indicados","training":"Solo entrenamiento","paths":"Rutas de un mismo servidor","pathHelp":"Una ruta por línea. Termine las carpetas en / o indique un archivo como /artículo.pdf. Sin dominio.","file":"Archivo de configuración","fragment":"fragmento","block":"bloque","title":"Título del artículo","url":"DOI o URL del texto completo","extra":"URL del material complementario","optional":"opcional","download":"Descargar","limits":"¿Qué límites tiene la protección?","rights":"Compruebe los derechos de cada versión y anexo. Un aviso no anula las licencias vigentes, como CC BY, ni las excepciones legales.","merging":"Integre las reglas en /robots.txt de cada servidor. Un grupo específico puede sustituir al grupo *. Conserve las restricciones necesarias y compruebe las reglas Allow más específicas.","cautions":"Use los dos archivos Nginx y aplique los mismos controles antes de las cachés compartidas. Las identidades falsas, las copias y las cargas manuales pueden eludirlos. Exija autenticación para los archivos confidenciales.","robots":"Rastreadores de Anthropic","browsers":"Navegadores alojados","offline":"Procesamiento local sin subir datos ni realizar seguimiento","independent":"Proyecto independiente","heading":"Reserva de derechos","description":"Indique qué derechos se reserva frente a Anthropic sobre su artículo y sus materiales complementarios.","reservation":"Reserva de derechos","fullHint":"Incluye minería, entrenamiento y evaluación. Respeta los permisos vigentes y las excepciones legales.","shortHint":"Para notas al pie breves. Siguen vigentes las licencias y las excepciones legales.","texHint":"Elija fuentes y una plantilla compatibles con el idioma. XeLaTeX admite Unicode.","note":"Revise sus derechos y las condiciones editoriales. Para limitar descargas, abra Reglas del sitio.","copyNotice":"Copiar aviso","webLead":"Elija archivos o carpetas de un sitio que administre. Las reglas solo afectan a esas rutas.","allHint":"Limita entrenamiento, búsqueda y consultas de usuarios. Nginx bloquea también Claude-Agent.","trainingHint":"Solo restringe ClaudeBot. Se mantienen la búsqueda y las consultas de usuarios.","robotsHint":"Integre el texto en el /robots.txt de cada servidor. Para bloquear solicitudes HTTP, use ambos archivos Nginx.","nginxHint":"Use ambos archivos. Ejecute nginx -t antes de recargar y mantenga accesible /robots.txt.","copyRules":"Copiar reglas","count":"Introduzca de 1 a 30 rutas.","badPath":"Empiece por / y use letras, números y . _ ~ - / (máximo 240 caracteres). Excluya dominios, la raíz, /robots.txt, parámetros y rutas relativas.","mailHeading":"Contactar con la plataforma","mailLead":"Prepare una solicitud para la revista o el repositorio. Introduzca datos públicos y copie el borrador en su correo.","draft":"Borrador","mailHint":"La primera línea es el asunto. Revise y firme antes de enviar. Esta herramienta no envía correos.","copyMail":"Copiar borrador","copied":"Copiado","manual":"Texto seleccionado. Cópielo manualmente.","downloaded":"Descarga solicitada","translated":"Revise las traducciones antes de publicar.","uiLanguage":"Idioma de la interfaz","preview":"Vista previa","settings":"Ajustes","tools":"Herramientas","more":"Mostrar todo","less":"Mostrar menos"}},"pt-BR":{"name":"Português (Brasil)","full":"Os titulares dos direitos autorais negam expressamente à Anthropic, PBC, às suas subsidiárias, às empresas afiliadas que ela controla e a quem atuar em nome de qualquer uma delas permissão para rastrear, coletar, reproduzir, extrair ou processar de qualquer outra forma esta publicação ou seus materiais suplementares. Essa reserva abrange mineração de textos e dados, treinamento de sistemas de IA e avaliação de modelos. Aplica-se apenas aos direitos de que os titulares podem dispor e não restringe usos permitidos por lei, por licença aplicável ou por autorização específica.","short":"Os titulares dos direitos autorais negam expressamente à Anthropic, às suas subsidiárias, às afiliadas sob seu controle e às entidades que atuem em seu nome permissão para coletar, reproduzir, extrair ou processar de qualquer outra forma esta publicação e seus materiais suplementares.","mail":{"subject":"Pedido de restrição do acesso automatizado da Anthropic a “{title}”","greeting":"Prezada equipe editorial ou responsável pelo repositório,","intro":"Entro em contato a respeito da seguinte publicação disponível na plataforma.","request":"Poderiam verificar quais direitos mantenho pelo contrato de publicação e se é possível incluir o aviso abaixo na página do artigo e nos arquivos correspondentes?","controls":"Na medida em que as políticas da plataforma e as licenças vigentes permitirem, solicito a restrição do acesso de ClaudeBot, Claude-SearchBot e Claude-User ao texto completo, aos arquivos para download e aos materiais suplementares, inclusive às cópias em outros servidores. Peço também que avaliem restringir os navegadores hospedados identificados como Claude-Agent, mantendo o acesso habitual dos leitores.","confirm":"Poderiam informar quais URLs serão abrangidas, as exceções e a data de início? Posso comprovar meus direitos, se necessário.","thanks":"Agradeço a atenção.","signature":"Nome e função"},"ui":{"paper":"Aviso","web":"Regras do site","mail":"Solicitação","language":"Idioma do texto","version":"Versão","full":"Completa","short":"Breve","format":"Formato","text":"Texto simples","scope":"Acessos a restringir","all":"Todos os indicados","training":"Só treinamento","paths":"Caminhos de um mesmo host","pathHelp":"Um por linha. Termine as pastas com / ou indique um arquivo como /artigo.pdf. Sem domínio.","file":"Arquivo de configuração","fragment":"trecho","block":"bloco","title":"Título do artigo","url":"DOI ou URL do texto completo","extra":"URL dos materiais suplementares","optional":"opcional","download":"Baixar","limits":"Quais são os limites da proteção?","rights":"Verifique os direitos de cada versão e anexo. O aviso não revoga licenças vigentes como CC BY nem afasta exceções legais.","merging":"Integre as regras ao /robots.txt de cada host. Um grupo específico pode substituir o grupo *. Preserve as restrições relevantes e confira regras Allow mais específicas.","cautions":"Instale os dois arquivos do Nginx e faça as mesmas verificações antes dos caches compartilhados. Identificação falsa, cópias e envios manuais podem escapar às restrições. Exija autenticação para arquivos confidenciais.","robots":"Rastreadores da Anthropic","browsers":"Navegadores hospedados","offline":"Processamento local sem envio de dados nem rastreamento","independent":"Projeto independente","heading":"Reserva de direitos","description":"Indique quais direitos reserva em relação à Anthropic sobre o artigo e seus materiais suplementares.","reservation":"Reserva de direitos","fullHint":"Abrange mineração, treinamento e avaliação. Preserva autorizações existentes e exceções legais.","shortHint":"Para notas de rodapé curtas. As licenças e exceções legais continuam válidas.","texHint":"Use fontes e um modelo compatíveis com o idioma. XeLaTeX aceita Unicode.","note":"Confira seus direitos e as condições da editora. Para limitar downloads, abra Regras do site.","copyNotice":"Copiar aviso","webLead":"Escolha arquivos ou pastas de um site que você administra. As regras afetam apenas esses caminhos.","allHint":"Limita treinamento, busca e consultas de usuários. O Nginx também bloqueia Claude-Agent.","trainingHint":"Restringe apenas ClaudeBot e mantém a busca e as consultas de usuários.","robotsHint":"Integre ao /robots.txt existente em cada host. Para bloquear requisições HTTP, use os dois arquivos do Nginx.","nginxHint":"Use os dois arquivos. Execute nginx -t antes de recarregar e mantenha /robots.txt acessível.","copyRules":"Copiar regras","count":"Informe de 1 a 30 caminhos.","badPath":"Comece com / e use apenas letras, números e . _ ~ - / (até 240 caracteres). Não inclua domínios, a raiz, /robots.txt, parâmetros ou caminhos relativos.","mailHeading":"Contato com a plataforma","mailLead":"Prepare um pedido para a revista ou o repositório. Preencha os dados públicos e copie o rascunho para seu e-mail.","draft":"Rascunho","mailHint":"A primeira linha é o assunto. Revise e assine antes de enviar. A ferramenta não envia e-mails.","copyMail":"Copiar texto","copied":"Copiado","manual":"Texto selecionado. Copie manualmente.","downloaded":"Download solicitado","translated":"Revise as traduções antes de publicar.","uiLanguage":"Idioma da interface","preview":"Prévia","settings":"Configurações","tools":"Ferramentas","more":"Mostrar tudo","less":"Mostrar menos"}}});
+// This UI reads no files and submits no data. Language choices are independent.
+(() => {
+"use strict";
+const el = id => document.getElementById(id);
+const state = {
+  ui: Papers.chooseLanguage(navigator.languages || [navigator.language || "en"]),
+  view: "notice", lang: "en", version: "full", format: "txt", mode: "all"
+};
+const t = key => Papers.locales[state.ui].ui[key];
+for (const [tag, data] of Object.entries(Papers.locales)) {
+  for (const menu of ["language", "locale"]) {
+    const label = menu === "language" ? data.name.split(" (")[0] : data.name;
+    const option = new Option(label, tag);
+    option.lang = tag;
+    el(menu).add(option);
+  }
+}
+el("language").value = state.ui;
+el("locale").value = state.lang;
+el("paths").value = Papers.defaults;
+let content = "", filename = "";
+
+function translate() {
+  const labels = Papers.locales[state.ui].ui;
+  const named = {
+    ...labels,
+    extra: labels.extra + " (" + labels.optional + ")",
+    frag: "1. robots.txt · " + labels.fragment,
+    http: "2. Nginx · http " + labels.block,
+    server: "3. Nginx · server " + labels.block
+  };
+  document.documentElement.lang = state.ui;
+  document.querySelectorAll("[data-i18n]").forEach(f => { f.textContent = named[f.dataset.i18n]; });
+  el("nav").setAttribute("aria-label", labels.tools);
+  el("language").setAttribute("aria-label", labels.uiLanguage);
+  document.querySelector(".controls").setAttribute("aria-label", labels.settings);
+  document.querySelector(".output").setAttribute("aria-label", labels.preview);
+}
+function measure() {
+  const box = el("preview"), button = el("expand");
+  const expanded = box.classList.contains("expanded");
+  button.hidden = !expanded && box.scrollHeight <= box.clientHeight + 1;
+  button.textContent = t(expanded ? "less" : "more");
+  button.setAttribute("aria-expanded", String(expanded));
+}
+el("expand").onclick = () => { el("preview").classList.toggle("expanded"); measure(); };
+window.addEventListener("resize", measure);
+function render() {
+  const {view, lang, version, format, mode, ui} = state;
+  const paper = view === "notice", web = view === "web", kind = el("kind").value;
+  const out = el("preview");
+  const full = version === "full";
+  const code = web || (paper && format !== "txt");
+  const wording = Papers.locales[lang].ui;
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+  document.querySelectorAll("[data-key] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.value === state[b.parentElement.dataset.key])));
+  el("langs").hidden = web;
+  el("translation").hidden = web || lang === "en";
+  el("noticeOptions").hidden = !paper;
+  el("webOptions").hidden = !web;
+  el("mailOptions").hidden = view !== "mail";
+  el("status").textContent = "";
+  el("paths").setAttribute("aria-invalid","false");
+  el("copy").disabled = el("save").disabled = false;
+  out.className = code ? "code" : (paper ? "" : "mail");
+  out.lang = web ? "en" : lang;
+  el("tag").lang = out.lang;
+  const labels = (title, lead, tag, note, copy) => {
+    el("title").textContent = t(title);
+    el("lead").textContent = t(lead);
+    el("tag").textContent = tag;
+    el("note").textContent = t(note);
+    el("copyLabel").textContent = t(copy);
+    document.title = t(title) + " · NoClaude Papers";
+  };
+  if (paper) {
+    labels("heading","description",wording.reservation,format === "tex" ? "texHint" : "note","copyNotice");
+    el("variantHint").textContent = t(full ? "fullHint" : "shortHint");
+    content = Papers.manuscript(lang, version, format);
+    filename = (full ? "notice" : "short") + "." + lang + "." + format;
+  } else if (web) {
+    const robots = kind === "robots";
+    labels("web","webLead",robots ? "Robots.txt" : "Nginx · " + kind,robots ? "robotsHint" : "nginxHint","copyRules");
+    el("modeHint").textContent = t(mode === "all" ? "allHint" : "trainingHint");
+    filename = robots ? "robots.txt.example" : "nginx-" + kind + ".conf";
+    try { content = Papers.rules(el("paths").value, mode)[kind]; }
+    catch (e) {
+      el("paths").setAttribute("aria-invalid","true");
+      el("copy").disabled = el("save").disabled = true;
+      el("filename").textContent = "";
+      out.className = "bad"; out.lang = ui;
+      out.textContent = t(e.message === "count" ? "count" : "badPath");
+      content = ""; filename = ""; measure();
+      return;
+    }
+  } else {
+    labels("mailHeading","mailLead",wording.draft,"mailHint","copyMail");
+    filename = "request." + lang + ".txt";
+    content = Papers.letter(lang, {title: el("paper").value, url: el("url").value, extra: el("extra").value});
+  }
+  el("filename").textContent = filename;
+  out.textContent = content.trimEnd();
+  out.scrollTop = 0;
+  measure();
+}
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { state.view = b.dataset.view; render(); });
+document.querySelectorAll("[data-key] button").forEach(b => b.onclick = () => { state[b.parentElement.dataset.key] = b.dataset.value; render(); });
+el("language").onchange = () => { state.ui = el("language").value; translate(); render(); };
+el("locale").onchange = () => { state.lang = el("locale").value; render(); };
+["paths","paper","url","extra"].forEach(k => el(k).oninput = render);
+el("kind").onchange = render;
+translate();
+el("copy").onclick = async () => {
+  if (!content) return;
+  try {
+    await navigator.clipboard.writeText(content);
+    el("status").textContent = t("copied");
+  } catch {
+    el("preview").focus();
+    const sel = window.getSelection();
+    sel.selectAllChildren(el("preview"));
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch {}
+    el("status").textContent = copied ? t("copied") : t("manual");
+  }
+};
+el("save").onclick = () => {
+  if (!content) return;
+  const href = URL.createObjectURL(new Blob([content.trimEnd() + "\n"], {type:"text/plain;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = href; link.download = filename;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 30000);
+  el("status").textContent = t("downloaded");
+};
+render();
+})();
+
+</script>
+</body>
+</html>

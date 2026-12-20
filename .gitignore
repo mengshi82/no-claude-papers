@@ -1,0 +1,12 @@
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.tmp
+~$*
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
