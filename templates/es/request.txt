@@ -1,0 +1,18 @@
+Solicitud de restricción del acceso automatizado de Anthropic a «[Título del artículo]»
+
+Estimado equipo editorial o del repositorio,
+
+Me pongo en contacto con ustedes acerca de la siguiente publicación alojada en su plataforma.
+[Título del artículo]
+[DOI o URL del texto completo]
+
+¿Podrían comprobar qué derechos conservo en virtud del contrato de publicación y si pueden incluir el siguiente aviso en la página del artículo y los archivos correspondientes?
+
+Los titulares de los derechos de autor deniegan expresamente a Anthropic, PBC, a sus filiales, a las entidades vinculadas que controla y a quienes actúen en nombre de cualquiera de ellas el permiso para rastrear, recopilar, reproducir, extraer o tratar de cualquier otra forma esta publicación o sus materiales complementarios. Esta reserva abarca la minería de textos y datos, el entrenamiento de sistemas de IA y la evaluación de modelos. Se limita a los derechos de los que pueden disponer los titulares y no restringe los usos permitidos por la ley, por una licencia aplicable o por una autorización independiente.
+
+Si sus políticas y las licencias vigentes lo permiten, les solicito que restrinjan el acceso de ClaudeBot, Claude-SearchBot y Claude-User al texto completo, a las descargas y a los materiales complementarios, incluidas las copias en otros servidores. Les ruego que consideren también limitar los navegadores alojados identificados como Claude-Agent. Les pido que mantengan el acceso habitual de los lectores.
+
+¿Podrían confirmar las URL cubiertas, las excepciones y la fecha de entrada en vigor? Puedo acreditar mis derechos si lo necesitan.
+
+Muchas gracias por su ayuda.
+[Nombre y cargo]
