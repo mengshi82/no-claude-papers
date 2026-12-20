@@ -1,0 +1,18 @@
+Bitte um Beschränkung des automatisierten Zugriffs durch Anthropic auf „[Titel des Beitrags]“
+
+Sehr geehrtes Redaktions- oder Repositoriumsteam,
+
+ich wende mich wegen der folgenden Publikation auf Ihrer Plattform an Sie.
+[Titel des Beitrags]
+[DOI oder Volltext-URL]
+
+Könnten Sie bitte prüfen, welche Rechte mir laut Publikationsvertrag verbleiben und ob Sie den folgenden Hinweis auf der Artikelseite und in den betreffenden Dateien aufnehmen können?
+
+Die Urheberrechtsinhaber verweigern Anthropic, PBC, dessen Tochterunternehmen, den von Anthropic kontrollierten verbundenen Unternehmen und allen in deren Auftrag Handelnden ausdrücklich die Erlaubnis, diese Publikation oder ihr Zusatzmaterial automatisiert abzurufen, zu sammeln, zu vervielfältigen, zu extrahieren oder anderweitig zu verarbeiten. Dieser Vorbehalt umfasst Text- und Data-Mining, KI-Training und Modellevaluierung. Er betrifft nur Rechte, über die die Urheberrechtsinhaber verfügen können. Gesetzlich, durch eine geltende Lizenz oder durch gesonderte Zustimmung erlaubte Nutzungen bleiben unberührt.
+
+Soweit Ihre Richtlinien und geltende Lizenzen es zulassen, bitte ich Sie, den Zugriff von ClaudeBot, Claude-SearchBot und Claude-User auf Volltext, Downloads und Zusatzmaterial einschließlich Kopien auf anderen Servern zu beschränken. Bitte prüfen Sie dies auch für gehostete Browser mit der Kennung Claude-Agent. Der reguläre Lesezugriff soll erhalten bleiben.
+
+Bitte teilen Sie mir mit, für welche URLs dies ab wann möglich ist und welche Ausnahmen gelten. Bei Bedarf weise ich meine Berechtigung nach.
+
+Vielen Dank und freundliche Grüße
+[Name und Funktion]
