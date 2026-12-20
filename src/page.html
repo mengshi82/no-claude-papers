@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>NoClaude Papers · 论文抓取声明</title>
+<style>
+:root{--ink:#162e2c;--pine:#145349;--rust:#af4025;--sub:#505e58;--rule:#c9cec4;--tint:#e1ede5;--paper:#fffefa;--bg:#f5f4ee;--serif:Georgia,"Times New Roman","Songti SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1144px,90%);margin:auto}
+header,.brand,.actions,.toolbar,.sheethead,.segments,footer,.nav{display:flex;align-items:center;gap:12px}
+header,footer,.toolbar,.sheethead{justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--ink)}
+.brand{gap:10px;font:bold 24px/1 var(--serif);letter-spacing:-.9px}
+.brand svg{width:35px;height:38px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:transparent;padding:0;transition:background .15s,color .15s}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c67148;outline-offset:3px}
+.language{display:flex;align-items:center;gap:3px;color:var(--pine)}
+#language{width:auto;background:transparent;border:0;font:600 14px/1.5 system-ui;padding:6px 0;max-width:154px}
+.brand{white-space:nowrap}
+#noticeOptions .segments button{min-width:0;overflow-wrap:anywhere}
+#translation{margin:8px 0 16px;color:var(--rust)}
+#expand{color:var(--pine);text-decoration:underline;text-underline-offset:3px;font-size:13px;margin:14px 0 0}
+#preview.expanded{max-height:none}
+#preview.code{scrollbar-width:thin}
+.language select option{font-size:15px}
+.sheethead{flex-wrap:wrap}
+#tag{overflow-wrap:anywhere}
+.toolbar,.actions{flex-wrap:wrap}
+.btn{line-height:1.4}
+#title{overflow-wrap:anywhere}
+.nav button{line-height:1.15}
+#locale{font-weight:500}
+#language:hover,a:hover{color:var(--rust)}
+svg{flex-shrink:0}
+.nav{gap:30px;align-self:stretch}
+.nav button{position:relative;font-weight:600;color:var(--sub);font-size:15px;white-space:nowrap}
+.nav button[aria-pressed=true],.nav button:hover{color:var(--pine)}
+.nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--pine)}
+.nav button{height:100%}
+h1{margin:0 0 9px;font:700 clamp(34px,4vw,52px)/1.2 var(--serif);letter-spacing:-1.6px}
+:lang(zh-CN) h1{letter-spacing:1px}
+.intro{margin:43px 0 30px}
+.intro p{font-size:16px;color:var(--sub);margin:0;max-width:68ch}
+.workspace{display:grid;grid-template-columns:minmax(275px,32%) minmax(0,1fr);gap:clamp(32px,5vw,78px);align-items:start}
+.controls{padding-top:5px;min-width:0}
+fieldset{border:0;padding:0;min-width:0}
+fieldset,.field{margin:0 0 22px;display:block}
+legend,.label{padding:0;margin:0 0 8px;font-size:14px;font-weight:650;display:block}
+.segments{gap:0}
+.segments button{flex:1 1 auto;line-height:1.3;padding:11px 8px;font-size:14px;border:1px solid #b6bfb5;background:#fdfcf7;min-height:44px}
+.segments button:first-child{border-radius:6px 0 0 6px}
+.segments button:last-child{border-radius:0 6px 6px 0}
+.segments button+button{margin-left:-1px}
+.segments button:hover{background:#eaf1ea}
+.segments button[aria-pressed=true]{position:relative;color:var(--pine);background:var(--tint);border-color:var(--pine);font-weight:700;z-index:1;box-shadow:0 0 0 .45px var(--pine) inset}
+input,textarea,select{width:100%;border:1px solid #abb6ac;border-radius:5px;padding:10px 12px;background:var(--paper);font-size:15px}
+textarea{font:14px/1.6 Consolas,monospace;resize:vertical;display:block}
+.hint,.error{margin:8px 0 0;display:block;font-size:13px;line-height:1.65;color:var(--sub)}
+.note{display:flex;gap:10px;border-top:1px solid var(--rule);padding:16px 0 0;color:var(--sub);font-size:14px;margin:6px 0 0}
+.note svg{margin-top:4px;color:var(--pine)}
+.output{min-width:0}
+.sheet{background:var(--paper);border:1px solid #d2d3c9;box-shadow:1px 4px 10px #39301f0b,0 1px 2px #39301f0b;padding:29px clamp(24px,3vw,50px) 30px;position:relative}
+.sheet:before{content:"";position:absolute;top:-1px;left:-1px;width:66px;border-top:3px solid var(--rust)}
+.sheethead{padding-bottom:16px;border-bottom:1px solid #dfdfd6;color:var(--rust);font:600 12px/1.4 system-ui;letter-spacing:1.6px;text-transform:uppercase}
+.sheethead span:last-child{font:12px/1.5 Consolas,monospace;color:var(--sub);text-transform:none;letter-spacing:.3px}
+#preview{font:20px/1.65 var(--serif);margin:19px 0 0;min-height:232px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:3;color:#212421}
+#preview[lang="zh-CN"]{font-size:19px;line-height:1.95}
+#preview.code{font:14px/1.72 Consolas,monospace;max-height:565px;overflow:auto}
+#preview.mail{font-size:16px;line-height:1.75;font-family:inherit;max-height:395px;overflow:auto;padding-right:7px}
+#preview.bad,.error{color:var(--rust);font:15px/1.8 system-ui}
+.toolbar{padding-top:20px}
+.actions{gap:10px;margin-left:auto}
+.btn{padding:11px 18px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--pine);border-radius:6px;font-weight:600;font-size:14px;min-height:44px;color:var(--pine)}
+.btn:hover{background:var(--tint)}
+.primary{background:var(--pine);color:white}
+.primary:hover{background:#0d3d37}
+.btn:disabled{cursor:default;opacity:.46}
+#status{font-size:13px;font-weight:550;color:var(--pine)}
+details{margin:36px 0 0;border-top:1px solid var(--rule);padding:20px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--pine);font-size:23px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{max-width:82ch;color:var(--sub);margin:12px 0}
+a{color:var(--pine);text-underline-offset:3px}
+footer{padding:20px 0 26px;border-top:1px solid var(--rule);font-size:13px;color:var(--sub);flex-wrap:wrap}
+footer>span:first-child{display:flex;align-items:center;gap:7px}
+footer svg{color:var(--pine)}
+[hidden]{display:none!important}
+@media(max-width:870px){.workspace{gap:25px;grid-template-columns:290px minmax(0,1fr)}.nav{gap:18px}.nav button{font-size:14px}.brand{font-size:21px}#preview{font-size:18px}.toolbar{flex-wrap:wrap}.sheet{padding:24px}}
+@media(max-width:740px){header{height:auto;flex-wrap:wrap;gap:8px;padding:19px 0 0}.nav{order:3;width:100%;justify-content:space-between;height:52px;gap:6px}.nav button{flex-grow:1;font-size:14px}h1{font-size:34px}.intro{margin:27px 0 22px}.intro p{font-size:15px}.workspace{display:block}.controls{padding:0}.note{font-size:13px;border:0;padding:0;margin:0 0 20px}fieldset,.field{margin-bottom:16px}.sheet{padding:22px}.sheethead{font-size:11px;letter-spacing:1px}#preview,#preview[lang="zh-CN"]{font-size:17px;min-height:120px}.actions{width:100%}.btn{flex:1;padding:10px 8px}.toolbar{padding-top:14px;gap:8px}#status:empty{display:none}footer{gap:6px}details{margin-top:26px}.segments button{font-size:14px}#preview.code{font-size:13px}}
+@media(max-width:370px){.nav button{font-size:12px}.brand{font-size:20px}.sheet{padding:18px}.btn{font-size:13px}.sheethead{flex-wrap:wrap;gap:4px}}
+@media(max-width:920px){.nav{gap:13px}.nav button{font-size:13px}.brand{font-size:20px}}
+@media(max-width:800px){.brand{font-size:19px}#language{max-width:120px;font-size:13px}.nav button{font-size:13px}.nav{gap:10px}}
+@media(max-width:740px){.brand{font-size:20px}#language{max-width:144px}.nav button{white-space:normal;font-size:14px}.btn{overflow-wrap:anywhere}.sheethead{gap:5px}}
+@media(max-width:403px){.brand{font-size:19px;gap:5px}.brand svg{width:27px}#language{max-width:115px;font-size:12px}.nav button{font-size:13px}}
+@media(max-width:360px){#language{max-width:98px}.brand{font-size:17px}.language svg{display:none}.nav{gap:4px}}
+@media print{#expand{display:none}body{background:white}.controls,.toolbar,header,.intro,details,footer,.sheethead,.sheet:before{display:none}.workspace{display:block}.sheet{border:0;padding:0;box-shadow:none}#preview.code,#preview.mail{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 40" fill="none" aria-hidden="true"><path d="M1 5h24v33H1z" fill="#174c43"/><path d="M7 1h19l8 8v24H7z" stroke="#174c43" stroke-width="1.7" fill="#fffefa"/><path d="M25.5 1v8.5H34M12 15h16m-16 5h16m-16 5h10" stroke="#174c43" stroke-width="1.7"/><path d="m24 32 11-12" stroke="#bb4427" stroke-width="4"/></svg>
+    NoClaude Papers
+  </div>
+  <nav aria-label="工具 / Tools" class="nav" id="nav">
+    <button data-view="notice" aria-pressed="true" data-i18n="paper">论文声明</button>
+    <button data-view="web" aria-pressed="false" data-i18n="web">网站规则</button>
+    <button data-view="mail" aria-pressed="false" data-i18n="mail">联系平台</button>
+  </nav>
+  <label class="language"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.8" ry="8.3"/><path d="M2 10h16"/></svg><select id="language" aria-label="界面语言"></select></label>
+</header>
+<main>
+  <div class="intro"><h1 id="title">论文抓取声明</h1><p id="lead"></p></div>
+  <noscript>请启用 JavaScript，或直接使用 templates 文件夹中的文本。 Enable JavaScript or use the files in templates.</noscript>
+  <div class="workspace">
+    <section aria-label="设置 / Settings" class="controls">
+      <label class="field" id="langs"><span class="label" data-i18n="language">输出语言</span><select id="locale"></select></label>
+      <div id="noticeOptions">
+        <fieldset><legend data-i18n="version">声明版本</legend>
+          <div class="segments" data-key="version"><button data-value="full" data-i18n="full">完整版</button><button data-value="short" data-i18n="short">简短版</button></div>
+          <p class="hint" id="variantHint"></p>
+        </fieldset>
+        <fieldset><legend data-i18n="format">输出格式</legend>
+          <div class="segments" data-key="format"><button data-value="txt" data-i18n="text">纯文本</button><button data-value="tex">LaTeX</button><button data-value="html">HTML</button></div>
+        </fieldset>
+      </div>
+      <div id="webOptions" hidden>
+        <fieldset><legend data-i18n="scope">限制哪些请求</legend>
+          <div class="segments" data-key="mode"><button data-value="all" data-i18n="all">全部已列标识</button><button data-value="training" data-i18n="training">仅训练抓取</button></div>
+          <p class="hint" id="modeHint"></p>
+        </fieldset>
+        <label class="field"><span class="label" data-i18n="paths">同一网站下的路径</span><textarea id="paths" spellcheck="false" autocomplete="off" rows="3" aria-describedby="pathHelp"></textarea>
+          <span class="hint" id="pathHelp" data-i18n="pathHelp">每行一条。目录以 / 结尾，文件可写 /论文/正文.pdf。请勿填写域名。</span></label>
+        <label class="field"><span class="label" data-i18n="file">配置文件</span><select id="kind">
+          <option value="robots" data-i18n="frag">1. robots.txt 片段</option>
+          <option value="http" data-i18n="http">2. Nginx · http 块</option>
+          <option value="server" data-i18n="server">3. Nginx · server 块</option>
+        </select></label>
+      </div>
+      <div id="mailOptions" hidden>
+        <label class="field"><span class="label" data-i18n="title">论文标题</span><input id="paper" autocomplete="off" maxlength="400" placeholder="…"></label>
+        <label class="field"><span class="label" data-i18n="url">DOI 或全文链接</span><input id="url" autocomplete="off" spellcheck="false" maxlength="800" placeholder="https://doi.org/…"></label>
+        <label class="field"><span class="label" data-i18n="extra">补充材料链接（可选）</span><input id="extra" autocomplete="off" spellcheck="false" maxlength="800" placeholder="https://…"></label>
+      </div>
+      <div class="note"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v6m0-10v2"/></svg><span id="note"></span></div>
+      <p hidden class="hint" id="translation" data-i18n="translated"></p>
+    </section>
+    <section class="output" aria-label="预览 / Preview">
+      <div class="sheet">
+        <div class="sheethead"><span id="tag">Rights reservation</span><span id="filename">notice.txt</span></div>
+        <div id="preview" tabindex="0" dir="auto"></div>
+        <button id="expand" aria-controls="preview" aria-expanded="false" hidden></button>
+      </div>
+      <div class="toolbar">
+        <span role="status" id="status"></span>
+        <div class="actions">
+          <button class="btn" id="save"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v4.5h16V13"/></svg><span data-i18n="download">下载文件</span></button>
+          <button class="btn primary" id="copy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.7"/><path d="M13 4V2H2v11h2"/></svg><span id="copyLabel">复制声明</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details id="help"><summary data-i18n="limits">哪些内容能得到保护？</summary>
+    <p data-i18n="rights">先核实每个版本和附件的权利归属。声明不能撤销 CC BY 等已有许可，也不能排除法定权利。对于已有开放授权的作品，可以请求平台自愿配合。</p>
+    <p data-i18n="merging">在每个文件域名的 /robots.txt 合并规则。专属组可能取代通配组，请保留原有的必要限制，检查更具体的 Allow 规则。</p>
+    <p data-i18n="cautions">两份 Nginx 配置必须配套使用，检查通过后再加载。共享缓存前也要做同样的检查。伪造标识、镜像和手动上传可能绕开限制。敏感文件应使用登录和权限验证。</p>
+    <p><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noreferrer" data-i18n="robots">Anthropic 爬虫说明</a> · <a href="https://support.claude.com/en/articles/18234133" target="_blank" rel="noreferrer" data-i18n="browsers">托管浏览器</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode.en" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+  </details>
+</main>
+<footer><span><svg width="15" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4.5 8V5a3.5 3.5 0 0 1 7 0v3M8 11v3"/></svg><span data-i18n="offline">本地生成，不上传论文或表单内容</span></span><span>NoClaude Papers &nbsp; 0.1 &nbsp; · &nbsp; <span data-i18n="independent">独立项目</span></span></footer>
+<script>
+/* INLINE POLICY */
+</script>
+</body>
+</html>
