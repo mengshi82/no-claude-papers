@@ -1,0 +1,18 @@
+Request to restrict automated access by Anthropic to [Paper title]
+
+Dear repository or editorial team,
+
+I am writing about the following publication on your platform.
+[Paper title]
+[DOI or full-text URL]
+
+Could you check which rights I retain under the publication agreement and whether you can display the notice below on the article page and in the relevant files?
+
+The copyright holders expressly withhold permission from Anthropic, PBC, its subsidiaries and controlled affiliates, and anyone acting on their behalf to crawl, collect, reproduce, extract, or otherwise process this publication or its supplementary materials. This reservation includes text and data mining, AI training, and model evaluation. It applies only to rights the copyright holders control and does not limit uses permitted by law, an applicable license, or separate authorization.
+
+Where your policies and existing licenses permit, please restrict ClaudeBot, Claude-SearchBot and Claude-User on the full text, downloads and supplements, including copies on separate file hosts. Please also consider restricting hosted browsers identified as Claude-Agent. Please keep ordinary reader access unchanged.
+
+Could you confirm which URLs you can cover, any exceptions and the effective date? I can provide proof of authority if needed.
+
+Thank you,
+[Name and role]
